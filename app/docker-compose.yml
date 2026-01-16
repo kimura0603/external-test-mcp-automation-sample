@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  # Backend service
+  backend:
+    build: .
+    volumes:
+      - ./:/var/www/html
+      - /var/www/html/vendor
+      - /var/www/html/bootstrap/cache
+    environment:
+      - APP_ROLE=backend
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - APP_KEY=base64:someRandomKeyHere1234567890123456=
+      - DB_CONNECTION=pgsql
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_DATABASE=testdb
+      - DB_USERNAME=testadmin
+      - DB_PASSWORD=testpassword
+    depends_on:
+      - db
+    networks:
+      - app-network
+
+  # BFF service
+  bff:
+    build: .
+    volumes:
+      - ./:/var/www/html
+      - /var/www/html/vendor
+      - /var/www/html/bootstrap/cache
+    ports:
+      - "8088:80"
+    environment:
+      - APP_ROLE=bff
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - APP_KEY=base64:someRandomKeyHere1234567890123456=
+      - BACKEND_URL=http://backend
+      - DB_CONNECTION=pgsql
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_DATABASE=testdb
+      - DB_USERNAME=testadmin
+      - DB_PASSWORD=testpassword
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  # PostgreSQL database
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=testdb
+      - POSTGRES_USER=testadmin
+      - POSTGRES_PASSWORD=testpassword
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  postgres-data:

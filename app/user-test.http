@@ -1,0 +1,38 @@
+### Variables
+@baseUrl = http://localhost:8088/api
+
+### Health Check
+GET {{baseUrl}}/health
+Accept: application/json
+
+### Get all users
+GET {{baseUrl}}/users
+Accept: application/json
+
+### Create a new user
+POST {{baseUrl}}/users
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Test User",
+    "email": "test@example.com"
+}
+
+### Get a specific user (replace 1 with actual user ID)
+GET {{baseUrl}}/users/1
+Accept: application/json
+
+### Update a user (replace 1 with actual user ID)
+PUT {{baseUrl}}/users/1
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Updated User",
+    "email": "updated@example.com"
+}
+
+### Delete a user (replace 1 with actual user ID)
+DELETE {{baseUrl}}/users/1
+Accept: application/json
