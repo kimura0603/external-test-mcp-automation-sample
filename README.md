@@ -251,7 +251,7 @@ pip install -e .
    /test test-specs/test-spec-users-store.md
         │
         ├── docs/test-result-sample.md を参照（フォーマット）
-        ├── fetch MCP で API リクエスト
+        ├── bff-api MCP で API リクエスト
         ├── postgres MCP で DB 操作・確認
         │
         ▼
@@ -471,7 +471,7 @@ claude
 ```
 
 このコマンドは以下を強制します：
-- APIリクエスト → `fetch` MCPを使用
+- APIリクエスト → `bff-api` MCPを使用
 - DB操作 → `postgres` MCPを使用
 
 テスト結果は `test-results/result-YYYYMMDD-HHMMSS.md` に出力されます。
